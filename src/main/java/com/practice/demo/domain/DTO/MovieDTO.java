@@ -1,4 +1,4 @@
-package com.practice.demo;
+package com.practice.demo.domain.DTO;
 
 import java.time.LocalDate;
 

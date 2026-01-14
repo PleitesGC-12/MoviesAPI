@@ -1,8 +1,7 @@
-package com.practice.demo.Service;
+package com.practice.demo.domain.service;
 
-import com.practice.demo.Model.MovieRepository;
-import com.practice.demo.MovieDTO;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.practice.demo.domain.repository.MovieRepository;
+import com.practice.demo.domain.DTO.MovieDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -1,4 +1,4 @@
-package com.practice.demo.Model;
+package com.practice.demo.persistence;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
-
+// MovieEntity
 @Entity
 @Table(name="movies")
 @AllArgsConstructor

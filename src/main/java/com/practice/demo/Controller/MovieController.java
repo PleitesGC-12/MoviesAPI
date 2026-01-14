@@ -1,7 +1,7 @@
 package com.practice.demo.Controller;
 
-import com.practice.demo.Model.Movie;
-import com.practice.demo.persistence.MoviePersistence;
+import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.service.MovieService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,18 +12,16 @@ import java.util.List;
 @RestController
 public class MovieController {
 
-    /*The controller invokes the Movie Entity, this is a bad practice
-     because we are generating strong coupling, and we are exposing
-      all the data from the database*/
-    private final MoviePersistence crudMovie;
+    // Now we are calling movieService
+    private final MovieService movieService;
 
-    public MovieController(MoviePersistence crudMovie) {
-        this.crudMovie = crudMovie;
+    public MovieController(MovieService movieService) {
+        this.movieService = movieService;
     }
-
+    // We need to return a dto List because it ensures to show the desired data to the user
     @GetMapping
-    public List<Movie> getMovies() {
-     return (List<Movie>) crudMovie.findAll();
+    public List<MovieDTO> getMovies() {
+     return movieService.getAll();
     }
 
 }
