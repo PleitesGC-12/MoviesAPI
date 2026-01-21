@@ -18,4 +18,8 @@ public class MovieService {
     public List<MovieDTO> getAll() {
         return movieRepository.getAll();
     }
+
+    public MovieDTO getById(long id) {
+        return movieRepository.getById(id);
+    }
 }

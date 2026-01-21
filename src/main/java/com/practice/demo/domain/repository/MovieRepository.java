@@ -6,4 +6,6 @@ import java.util.List;
 public interface MovieRepository {
     // Everyone that implements this interface will be able to retrieve all the movies
     List<MovieDTO> getAll();
+
+    MovieDTO getById(long id);
 }
