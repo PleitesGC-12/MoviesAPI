@@ -1,0 +1,27 @@
+package com.practice.demo.domain.service;
+
+import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.repository.MovieRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+// This class contains the use cases
+@Service
+public class MovieService {
+
+    private final MovieRepository movieRepository;
+
+    public MovieService (MovieRepository movieRepository) {
+        this.movieRepository = movieRepository;
+    }
+
+    public List<MovieDTO> getAll() {
+        return movieRepository.getAll();
+    }
+
+    public MovieDTO getById(long id) {
+        return movieRepository.getById(id);
+    }
+
+}
