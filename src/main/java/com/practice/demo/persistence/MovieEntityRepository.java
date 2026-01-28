@@ -10,12 +10,12 @@ import java.util.List;
 @Repository
 public class MovieEntityRepository implements MovieRepository {
 
-    private final MovieMapper movieMapper;
     private final MoviePersistence moviePersistence;
+    private final MovieMapper movieMapper;
 
-    public MovieEntityRepository (MovieMapper movieMapper, MoviePersistence moviePersistence ) {
-        this.movieMapper = movieMapper;
+    public MovieEntityRepository(MoviePersistence moviePersistence, MovieMapper movieMapper) {
         this.moviePersistence = moviePersistence;
+        this.movieMapper = movieMapper;
     }
 
     @Override
@@ -25,8 +25,8 @@ public class MovieEntityRepository implements MovieRepository {
 
     @Override
     public MovieDTO getById(long id) {
-        // The key here is that findById is a method from CrudRepository
         Movie movie = moviePersistence.findById(id).orElse(null);
+
         return movieMapper.toDTO(movie);
     }
 

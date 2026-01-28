@@ -17,7 +17,7 @@ public class MovieController {
 
     private final MovieService movieService;
 
-    public MovieController (MovieService movieService) {
+    public MovieController(MovieService movieService) {
         this.movieService = movieService;
     }
 
@@ -36,5 +36,4 @@ public class MovieController {
 
         return ResponseEntity.ok(movieDTO);
     }
-
 }

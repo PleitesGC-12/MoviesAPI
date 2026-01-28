@@ -6,13 +6,12 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// This class contains the use cases
 @Service
 public class MovieService {
 
     private final MovieRepository movieRepository;
 
-    public MovieService (MovieRepository movieRepository) {
+    public MovieService(MovieRepository movieRepository) {
         this.movieRepository = movieRepository;
     }
 
@@ -23,5 +22,4 @@ public class MovieService {
     public MovieDTO getById(long id) {
         return movieRepository.getById(id);
     }
-
 }
