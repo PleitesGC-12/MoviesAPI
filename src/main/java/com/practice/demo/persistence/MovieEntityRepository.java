@@ -32,4 +32,13 @@ public class MovieEntityRepository implements MovieRepository {
         return movieMapper.toDto(movie);
     }
 
+    // We will convert the body into an entity to save it
+    // and then to show it we convert it to a DTO again
+    // 😬 maybe we can implement a requestDTO and a responseDTO
+    @Override
+    public MovieDTO save(MovieDTO movieDTO) { // requestDTO
+        Movie movie = movieMapper.toEntity(movieDTO);
+        return movieMapper.toDto(moviePersistence.save(movie)); // responseDTO
+    }
+
 }

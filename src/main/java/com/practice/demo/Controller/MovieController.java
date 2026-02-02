@@ -4,10 +4,7 @@ import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.service.MovieService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -39,5 +36,15 @@ public class MovieController {
 
         return ResponseEntity.ok(movieDTO);
     }
+
+    @PostMapping
+    public ResponseEntity<MovieDTO> add(@RequestBody MovieDTO movieDTO) {
+        // this is the explicit way
+        MovieDTO movieDTOResponse = movieService.add(movieDTO);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(movieDTOResponse);
+      // this one way  return ResponseEntity.status(HttpStatus.CREATED).body(movieService.add(movieDTO));
+    }
+
 
 }

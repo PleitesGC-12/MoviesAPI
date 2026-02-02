@@ -1,6 +1,8 @@
 package com.practice.demo.domain.repository;
 
 import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.persistence.Movie;
+
 import java.util.List;
 
 public interface MovieRepository {
@@ -8,4 +10,7 @@ public interface MovieRepository {
     List<MovieDTO> getAll();
 
     MovieDTO getById(long id);
+
+    // Maybe here, we can implement a request DTO
+    MovieDTO save(MovieDTO movieDTO);
 }
