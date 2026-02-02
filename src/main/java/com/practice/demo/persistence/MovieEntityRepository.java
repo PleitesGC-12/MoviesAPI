@@ -30,4 +30,10 @@ public class MovieEntityRepository implements MovieRepository {
         return movieMapper.toDTO(movie);
     }
 
+    @Override
+    public MovieDTO save(MovieDTO movieDTO) {
+        Movie movie = movieMapper.toEntity(movieDTO);
+        return movieMapper.toDTO(moviePersistence.save(movie));
+    }
+
 }

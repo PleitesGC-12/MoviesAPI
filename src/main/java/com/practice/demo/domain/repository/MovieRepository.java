@@ -10,4 +10,6 @@ public interface MovieRepository {
 
     MovieDTO getById(long id);
 
+    MovieDTO save(MovieDTO movieDTO);
+
 }

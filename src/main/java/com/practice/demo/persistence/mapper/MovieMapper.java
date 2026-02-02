@@ -2,6 +2,7 @@ package com.practice.demo.persistence.mapper;
 
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.persistence.Movie;
+import org.mapstruct.InheritInverseConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -19,5 +20,8 @@ public interface MovieMapper {
     MovieDTO toDTO(Movie entity);
 
     List<MovieDTO> toDTO(Iterable<Movie> entities);
+
+    @InheritInverseConfiguration
+    Movie toEntity(MovieDTO movieDTO);
 
 }
