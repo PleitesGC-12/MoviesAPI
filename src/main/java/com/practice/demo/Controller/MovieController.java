@@ -1,6 +1,7 @@
 package com.practice.demo.Controller;
 
 import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.service.MovieService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -44,6 +45,11 @@ public class MovieController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(movieDTOResponse);
       // this one way  return ResponseEntity.status(HttpStatus.CREATED).body(movieService.add(movieDTO));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<MovieDTO> putMovie(@PathVariable long id, @RequestBody PUTMovieDTO updateMovieDTO) {
+        return ResponseEntity.ok(movieService.put(id, updateMovieDTO));
     }
 
 

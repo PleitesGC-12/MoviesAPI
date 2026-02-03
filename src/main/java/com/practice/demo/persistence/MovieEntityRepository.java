@@ -1,6 +1,7 @@
 package com.practice.demo.persistence;
 
 import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.repository.MovieRepository;
 import com.practice.demo.persistence.mapper.MovieMapper;
 import org.springframework.stereotype.Repository;
@@ -39,6 +40,20 @@ public class MovieEntityRepository implements MovieRepository {
     public MovieDTO save(MovieDTO movieDTO) { // requestDTO
         Movie movie = movieMapper.toEntity(movieDTO);
         return movieMapper.toDto(moviePersistence.save(movie)); // responseDTO
+    }
+
+    @Override
+    public MovieDTO update(long id, PUTMovieDTO updateMovieDTO) {
+        // First we're going to look for an entity in the database
+        Movie movie = moviePersistence.findById(id).orElse(null);// if it's not found, assigns null
+
+        if (movie == null) return null;
+        // if it's != null we perform this:
+        movie.setTitle(updateMovieDTO.title());
+        movie.setReleaseDate(updateMovieDTO.releaseDate());
+        movie.setClassification(updateMovieDTO.classification());
+
+        return movieMapper.toDto(moviePersistence.save(movie));
     }
 
 }

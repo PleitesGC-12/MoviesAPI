@@ -1,6 +1,7 @@
 package com.practice.demo.domain.repository;
 
 import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.persistence.Movie;
 
 import java.util.List;
@@ -13,4 +14,7 @@ public interface MovieRepository {
 
     // Maybe here, we can implement a request DTO
     MovieDTO save(MovieDTO movieDTO);
+
+    // We're going to return a MOvieDTO and receive a PUTMovieDTO
+    MovieDTO update(long id, PUTMovieDTO putMovieDTO);
 }
