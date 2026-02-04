@@ -49,9 +49,8 @@ public class MovieEntityRepository implements MovieRepository {
 
         if (movie == null) return null;
         // if it's != null we perform this:
-        movie.setTitle(updateMovieDTO.title());
-        movie.setReleaseDate(updateMovieDTO.releaseDate());
-        movie.setClassification(updateMovieDTO.classification());
+        // instead of the previous three lines we use this one
+        movieMapper.updateEntityFromDTO(updateMovieDTO , movie);
 
         return movieMapper.toDto(moviePersistence.save(movie));
     }
