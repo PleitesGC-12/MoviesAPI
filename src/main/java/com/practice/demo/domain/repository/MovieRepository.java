@@ -14,4 +14,6 @@ public interface MovieRepository {
     MovieDTO save(MovieDTO movieDTO);
 
     MovieDTO put(long id, PUTMovieDTO putMovieDTO);
+
+    boolean delete(long id);
 }
