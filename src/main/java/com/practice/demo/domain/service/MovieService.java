@@ -1,6 +1,7 @@
 package com.practice.demo.domain.service;
 
 import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.repository.MovieRepository;
 import org.springframework.stereotype.Service;
 
@@ -25,5 +26,9 @@ public class MovieService {
 
     public MovieDTO add(MovieDTO movieDTO) {
         return movieRepository.save(movieDTO);
+    }
+
+    public MovieDTO put(long id, PUTMovieDTO putMovieDTO) {
+        return movieRepository.put(id, putMovieDTO);
     }
 }

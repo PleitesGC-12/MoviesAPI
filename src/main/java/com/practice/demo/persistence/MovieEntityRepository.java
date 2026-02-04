@@ -1,6 +1,7 @@
 package com.practice.demo.persistence;
 
 import com.practice.demo.domain.DTO.MovieDTO;
+import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.repository.MovieRepository;
 import com.practice.demo.persistence.mapper.MovieMapper;
 import org.springframework.stereotype.Repository;
@@ -33,6 +34,19 @@ public class MovieEntityRepository implements MovieRepository {
     @Override
     public MovieDTO save(MovieDTO movieDTO) {
         Movie movie = movieMapper.toEntity(movieDTO);
+        return movieMapper.toDTO(moviePersistence.save(movie));
+    }
+
+    @Override
+    public MovieDTO put(long id, PUTMovieDTO putMovieDTO) {
+        Movie movie = moviePersistence.findById(id).orElse(null);
+
+        if (movie == null) return null;
+
+        movie.setTitle(putMovieDTO.title());
+        movie.setClassification(putMovieDTO.classification());
+        movie.setReleaseDate(putMovieDTO.releaseDate());
+
         return movieMapper.toDTO(moviePersistence.save(movie));
     }
 
