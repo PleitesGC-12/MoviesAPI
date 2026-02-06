@@ -52,5 +52,15 @@ public class MovieController {
         return ResponseEntity.ok(movieService.put(id, updateMovieDTO));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteMovie(@PathVariable long id) {
 
+        boolean wasDeleted = movieService.delete(id);
+
+        if (wasDeleted) {
+            return ResponseEntity.noContent().build();
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The movie with id: " + id + " was not found");
+        }
+    }
 }

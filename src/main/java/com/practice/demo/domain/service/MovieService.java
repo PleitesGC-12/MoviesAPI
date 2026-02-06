@@ -31,4 +31,8 @@ public class MovieService {
     public MovieDTO put(long id, PUTMovieDTO updateMovieDTO) {
         return movieRepository.update(id, updateMovieDTO);
     }
+
+    public boolean delete(long id) {
+        return movieRepository.delete(id);
+    }
 }

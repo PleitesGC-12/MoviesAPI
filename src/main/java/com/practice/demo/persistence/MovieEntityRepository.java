@@ -55,4 +55,14 @@ public class MovieEntityRepository implements MovieRepository {
         return movieMapper.toDto(moviePersistence.save(movie));
     }
 
+    @Override
+    public boolean delete(long id) {
+        if (moviePersistence.existsById(id)) {
+            moviePersistence.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
 }
