@@ -1,4 +1,4 @@
-package com.practice.demo.Controller;
+package com.practice.demo.controller;
 
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.DTO.PUTMovieDTO;
