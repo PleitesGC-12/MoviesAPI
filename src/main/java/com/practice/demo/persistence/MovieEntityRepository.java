@@ -2,6 +2,8 @@ package com.practice.demo.persistence;
 
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.DTO.PUTMovieDTO;
+
+import com.practice.demo.domain.exception.MovieAlreadyExistsException;
 import com.practice.demo.domain.repository.MovieRepository;
 import com.practice.demo.persistence.mapper.MovieMapper;
 import org.springframework.stereotype.Repository;
@@ -33,6 +35,10 @@ public class MovieEntityRepository implements MovieRepository {
 
     @Override
     public MovieDTO save(MovieDTO movieDTO) {
+
+        if (moviePersistence.findFirstByTitle(movieDTO.title()) != null) {
+            throw new MovieAlreadyExistsException(movieDTO.title());
+        }
         Movie movie = movieMapper.toEntity(movieDTO);
         return movieMapper.toDTO(moviePersistence.save(movie));
     }
