@@ -3,6 +3,7 @@ package com.practice.demo.persistence;
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.exception.MovieAlreadyExistsException;
+import com.practice.demo.domain.exception.MovieDoesNotExistException;
 import com.practice.demo.domain.repository.MovieRepository;
 import com.practice.demo.persistence.mapper.MovieMapper;
 import org.springframework.stereotype.Repository;
@@ -53,7 +54,9 @@ public class MovieEntityRepository implements MovieRepository {
         // First we're going to look for an entity in the database
         Movie movie = moviePersistence.findById(id).orElse(null);// if it's not found, assigns null
 
-        if (movie == null) return null;
+        if (movie == null) {
+            throw new MovieDoesNotExistException(id); // We throw the exception instead of null
+        }
         // if it's != null we perform this:
         // instead of the previous three lines we use this one
         movieMapper.updateEntityFromDTO(updateMovieDTO , movie);
@@ -67,7 +70,7 @@ public class MovieEntityRepository implements MovieRepository {
             moviePersistence.deleteById(id);
             return true;
         } else {
-            return false;
+            throw new MovieDoesNotExistException(id); // throwing the custom exception
         }
     }
 
