@@ -3,6 +3,7 @@ package com.practice.demo.controller;
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.service.MovieService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -47,8 +48,9 @@ public class MovieController {
       // this one way  return ResponseEntity.status(HttpStatus.CREATED).body(movieService.add(movieDTO));
     }
 
+    // Spring automatically knows it needs to validate this object before processing it or even before receiving it
     @PutMapping("/{id}")
-    public ResponseEntity<MovieDTO> putMovie(@PathVariable long id, @RequestBody PUTMovieDTO updateMovieDTO) {
+    public ResponseEntity<MovieDTO> putMovie(@PathVariable long id, @RequestBody @Valid PUTMovieDTO updateMovieDTO) {
         return ResponseEntity.ok(movieService.put(id, updateMovieDTO));
     }
 
