@@ -30,22 +30,16 @@ public class RestExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<List<Error>> handleException(MethodArgumentNotValidException ma) {
+
         List<Error> errors = new ArrayList<>();
 
-        List<FieldError> fieldErrors = ma.getBindingResult().getFieldErrors();
-
-        // iterate through the fieldErrors ArrayList
-        for (FieldError fieldError: fieldErrors) {
-            String fieldName = fieldError.getField();
-            String errorMessage = fieldError.getDefaultMessage();
-
-            Error error = new Error(fieldName, errorMessage);
-
-            errors.add(error);
-        }
+        ma.getBindingResult().getFieldErrors().forEach(error -> {
+            errors.add(new Error(error.getField(), error.getDefaultMessage()));
+        });
 
         return ResponseEntity.badRequest().body(errors);
     }
+
 
     public ResponseEntity<Error> handleException(Exception ex) {
         Error error = new Error("unknown-error", ex.getMessage());
