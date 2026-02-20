@@ -3,6 +3,7 @@ package com.practice.demo.Controller;
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.service.MovieService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -42,7 +43,7 @@ public class MovieController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<MovieDTO> putMovie(@PathVariable long id, @RequestBody PUTMovieDTO putMovieDTO) {
+    public ResponseEntity<MovieDTO> putMovie(@PathVariable long id, @RequestBody @Valid PUTMovieDTO putMovieDTO) {
         return ResponseEntity.ok(movieService.put(id, putMovieDTO));
     }
 
