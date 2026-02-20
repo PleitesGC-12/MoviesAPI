@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestControllerAdvice
-public class RestExceptionHander {
+public class RestExceptionHandler {
 
     @ExceptionHandler(MovieAlreadyExistsException.class)
     public ResponseEntity<Error> handleException(MovieAlreadyExistsException m) {
