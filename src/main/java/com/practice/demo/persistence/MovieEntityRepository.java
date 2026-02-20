@@ -31,6 +31,9 @@ public class MovieEntityRepository implements MovieRepository {
     public MovieDTO getById(long id) {
         Movie movie = moviePersistence.findById(id).orElse(null);
 
+        if (movie == null) {
+            throw new MovieDoesNotExist(id);
+        }
         return movieMapper.toDTO(movie);
     }
 

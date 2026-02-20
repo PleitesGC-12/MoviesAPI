@@ -37,7 +37,7 @@ public class MovieController {
     }
 
     @PostMapping
-    public ResponseEntity<MovieDTO> add(@RequestBody MovieDTO movieDTO) {
+    public ResponseEntity<MovieDTO> add(@RequestBody @Valid MovieDTO movieDTO) {
         MovieDTO response = movieService.add(movieDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
