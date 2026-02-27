@@ -27,23 +27,23 @@ public class RestExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
-//    @ExceptionHandler(MethodArgumentNotValidException.class)
-//    public ResponseEntity<List<Error>> handleException(MethodArgumentNotValidException mv) {
-//        List<Error> errors = new ArrayList<>();
-//
-//        List<FieldError> fieldErrors = mv.getBindingResult().getFieldErrors();
-//
-//        for (FieldError fieldError : fieldErrors) {
-//            String fieldName = fieldError.getField();
-//            String errorMessage = fieldError.getDefaultMessage();
-//
-//            Error error = new Error(fieldName, errorMessage);
-//
-//            errors.add(error);
-//        }
-//
-//        return ResponseEntity.badRequest().body(errors);
-//    }
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<List<Error>> handleException(MethodArgumentNotValidException mv) {
+        List<Error> errors = new ArrayList<>();
+
+        List<FieldError> fieldErrors = mv.getBindingResult().getFieldErrors();
+
+        for (FieldError fieldError : fieldErrors) {
+            String fieldName = fieldError.getField();
+            String errorMessage = fieldError.getDefaultMessage();
+
+            Error error = new Error(fieldName, errorMessage);
+
+            errors.add(error);
+        }
+
+        return ResponseEntity.badRequest().body(errors);
+    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Error> handleException(Exception ex) {
