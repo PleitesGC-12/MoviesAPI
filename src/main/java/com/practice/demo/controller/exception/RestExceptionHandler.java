@@ -31,16 +31,9 @@ public class RestExceptionHandler {
     public ResponseEntity<List<Error>> handleException(MethodArgumentNotValidException mv) {
         List<Error> errors = new ArrayList<>();
 
-        List<FieldError> fieldErrors = mv.getBindingResult().getFieldErrors();
-
-        for (FieldError fieldError : fieldErrors) {
-            String fieldName = fieldError.getField();
-            String errorMessage = fieldError.getDefaultMessage();
-
-            Error error = new Error(fieldName, errorMessage);
-
-            errors.add(error);
-        }
+        mv.getBindingResult().getFieldErrors().forEach(error -> {
+            errors.add(new Error(error.getField() , error.getDefaultMessage()));
+        });
 
         return ResponseEntity.badRequest().body(errors);
     }
