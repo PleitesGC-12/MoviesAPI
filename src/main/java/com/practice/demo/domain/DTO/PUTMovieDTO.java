@@ -20,7 +20,7 @@ public record PUTMovieDTO(
         LocalDate releaseDate,
 
         @Min(value = 0, message = "The rating can't be less than zero" )
-        @Max(value = 10, message = "The raing can't be greater than ten")
+        @Max(value = 10, message = "The rating can't be greater than ten")
         Long classification
 ) {
 }

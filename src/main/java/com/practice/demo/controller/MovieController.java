@@ -40,7 +40,7 @@ public class MovieController {
     }
 
     @PostMapping
-    public ResponseEntity<MovieDTO> add(@RequestBody MovieDTO movieDTO) {
+    public ResponseEntity<MovieDTO> add(@RequestBody @Valid MovieDTO movieDTO) {
         // this is the explicit way
         MovieDTO movieDTOResponse = movieService.add(movieDTO);
 
