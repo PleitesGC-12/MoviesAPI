@@ -3,6 +3,11 @@ package com.practice.demo.Controller;
 import com.practice.demo.domain.DTO.MovieDTO;
 import com.practice.demo.domain.DTO.PUTMovieDTO;
 import com.practice.demo.domain.service.MovieService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +17,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/movies")
+@Tag(name = "Movies", description = "Operations about movies of MoviesPlay")
 public class MovieController {
 
     private final MovieService movieService;
@@ -26,7 +32,17 @@ public class MovieController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getById(@PathVariable long id) {
+    @Operation(
+            summary = "Get a movie by id",
+            description = "Returns the movie with the id specified",
+            responses = {
+                @ApiResponse(responseCode = "200", description = "Movie found"),
+                @ApiResponse(responseCode = "404", description = "Movie not found", content = @Content)
+            }
+    )
+    public ResponseEntity<?> getById(
+            @Parameter(description = "Movie identifier to return: ", example = "9")
+            @PathVariable long id) {
         MovieDTO movieDTO = movieService.getById(id);
 
         if (movieDTO == null) {
