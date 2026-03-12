@@ -22,7 +22,7 @@ public record MovieDTO(
         LocalDate releaseDate,
 
         @Min(value = 0, message = "The rating can't be less than zero")
-        @Max(value = 0, message = "The rating can't be greater than zero")
+        @Max(value = 10, message = "The rating can't be greater than ten")
         Long classification,
 
         @NotBlank(message = "The state must be included")

@@ -1,6 +1,6 @@
 package com.practice.demo.Controller.exception;
 
-public record Error(
+public record ErrorDTO(
         String type,
         String message
 ) {
