@@ -65,13 +65,11 @@ public class MovieEntityRepository implements MovieRepository {
     }
 
     @Override
-    public boolean delete(long id) {
-        if (moviePersistence.existsById(id)) {
-            moviePersistence.deleteById(id);
-            return true;
-        } else {
+    public void delete(long id) {
+        if (!moviePersistence.existsById(id)) {
             throw new MovieDoesNotExistException(id); // throwing the custom exception
         }
+        moviePersistence.deleteById(id);
     }
 
 }

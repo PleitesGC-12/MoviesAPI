@@ -19,5 +19,5 @@ public interface MovieRepository {
     MovieDTO update(long id, PUTMovieDTO putMovieDTO);
 
     // Method to delete a Movie
-    boolean delete(long id);
+    void delete(long id);
 }

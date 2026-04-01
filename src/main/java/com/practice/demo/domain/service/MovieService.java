@@ -32,7 +32,7 @@ public class MovieService {
         return movieRepository.update(id, updateMovieDTO);
     }
 
-    public boolean delete(long id) {
-        return movieRepository.delete(id);
+    public void delete(long id) {
+        movieRepository.delete(id);
     }
 }

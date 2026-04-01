@@ -142,16 +142,11 @@ public class MovieController {
                     )
             }
     )
-    public ResponseEntity<?> deleteMovie(
+    public ResponseEntity<Void> deleteMovie(
             @Parameter(description = "Movie identifier to delete: ", example = "10")
             @PathVariable long id) {
-
-        boolean wasDeleted = movieService.delete(id);
-
-        if (wasDeleted) {
+            movieService.delete(id);
             return ResponseEntity.noContent().build();
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The movie with id: " + id + " was not found");
-        }
+
     }
 }
