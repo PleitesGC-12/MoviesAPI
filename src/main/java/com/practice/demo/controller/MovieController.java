@@ -58,14 +58,11 @@ public class MovieController {
                     @ApiResponse(responseCode = "404", description = "Movie not found", content = @Content)
             }
     )
-    public ResponseEntity<?> getById(
+    public ResponseEntity<MovieDTO> getById(
             @Parameter(description = "Movie identifier to return: ", example = "9")
             @PathVariable long id) {
-        MovieDTO movieDTO = movieService.getById(id);
 
-        if (movieDTO == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The movie with the id: " + id + " was not found");
-        }
+        MovieDTO movieDTO = movieService.getById(id);
 
         return ResponseEntity.ok(movieDTO);
     }
@@ -122,6 +119,7 @@ public class MovieController {
     public ResponseEntity<MovieDTO> putMovie(
             @Parameter(description = "Movie identifier to update: ", example = "30")
             @PathVariable long id, @RequestBody @Valid PUTMovieDTO updateMovieDTO) {
+
         return ResponseEntity.ok(movieService.put(id, updateMovieDTO));
     }
 
@@ -146,6 +144,7 @@ public class MovieController {
             @Parameter(description = "Movie identifier to delete: ", example = "10")
             @PathVariable long id) {
             movieService.delete(id);
+
             return ResponseEntity.noContent().build();
 
     }
